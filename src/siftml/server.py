@@ -16,6 +16,15 @@ DASHBOARD_HTML = """<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <script>
+    try {
+      if (localStorage.getItem('siftml-mode') === 'light') {
+        document.documentElement.setAttribute('data-mode', 'light');
+      }
+    } catch {
+      // Keep the default dark mode when storage is blocked.
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>siftml — Model Arena &amp; Error Diagnostics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -529,6 +538,11 @@ DASHBOARD_HTML = """<!doctype html>
         root.removeAttribute('data-mode');
       } else {
         root.setAttribute('data-mode', 'light');
+      }
+      try {
+        localStorage.setItem('siftml-mode', root.getAttribute('data-mode') || 'dark');
+      } catch {
+        // Switching modes still works for this page.
       }
       if (DATA) renderTradeoff();
     }
