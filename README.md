@@ -12,6 +12,10 @@ Compare candidate models, measure calibration & latency, inspect misclassificati
 
 </div>
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/yashmehla/siftml/main/docs/dashboard.png" alt="siftml Model Arena & Error Diagnostics Dashboard" width="100%" />
+</p>
+
 ---
 
 ## Why `siftml`?
