@@ -9,6 +9,8 @@ Compare candidate models, measure calibration & latency, inspect misclassificati
 [![PyPI version](https://img.shields.io/pypi/v/siftml.svg)](https://pypi.org/project/siftml/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Good First Issues](https://img.shields.io/github/issues/yashmehla/siftml/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/yashmehla/siftml/labels/good%20first%20issue)
+[![Help Wanted](https://img.shields.io/github/issues/yashmehla/siftml/help%20wanted?label=help%20wanted&color=008672)](https://github.com/yashmehla/siftml/labels/help%20wanted)
 
 </div>
 
@@ -112,6 +114,14 @@ ruff check src tests
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on submitting issues and pull requests.
+
+## Contributing & Roadmap (`v0.2.0`)
+
+Pull requests are very welcome! Check out our open contributor-friendly issues:
+
+- [`good first issue`](https://github.com/yashmehla/siftml/labels/good%20first%20issue) — newcomer-friendly tasks (e.g., `PR-AUC` metric, dashboard preference persistence)
+- [`help wanted`](https://github.com/yashmehla/siftml/labels/help%20wanted) — `v0.2.0` features (`--cv` cross-validation, `XGBoost`/`LightGBM` support, real PyTorch/`timm` + Grad-CAM backend)
+- [GitHub Discussions](https://github.com/yashmehla/siftml/discussions) — ideas, feedback, and Q&A
 
 ---
 
