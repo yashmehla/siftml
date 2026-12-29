@@ -198,28 +198,31 @@ def _generate_synthetic_vision_dataset(root: Path, seed: int = 42) -> Path:
         cls_dir = root / cls
         cls_dir.mkdir(exist_ok=True)
         for idx in range(28):
-            bg = rng.integers(18, 42, size=(64, 64, 3), dtype=np.uint8)
-            noise = rng.normal(0, 8, size=(64, 64, 3))
+            bg = rng.integers(16, 44, size=(64, 64, 3), dtype=np.uint8)
+            noise = rng.normal(0, 14, size=(64, 64, 3))
             arr = np.clip(bg.astype(np.float32) + noise, 0, 255).astype(np.uint8)
             img = Image.fromarray(arr)
             draw = ImageDraw.Draw(img)
             cx = int(rng.integers(20, 44))
             cy = int(rng.integers(20, 44))
             r = int(rng.integers(9, 16))
-            # Add occasional harder/ambiguous samples so models disagree meaningfully
-            hard = idx % 7 == 0
-            if cls == "ring":
-                color = (220, 120, 90) if not hard else (175, 145, 130)
-                draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=color, width=3)
-            elif cls == "cross":
-                color = (90, 210, 165) if not hard else (140, 175, 155)
-                draw.line((cx - r, cy, cx + r, cy), fill=color, width=3)
-                draw.line((cx, cy - r, cx, cy + r), fill=color, width=3)
+            # Shared scan palette so models must use structure, plus realistic ambiguous cases
+            base_tone = int(rng.integers(175, 235))
+            tint = (base_tone, max(120, base_tone - 25), max(120, base_tone - 15))
+            hard = idx % 6 == 0
+            shape_to_draw = cls
+            if hard:
+                shape_to_draw = classes[(classes.index(cls) + 1) % len(classes)]
+                r = max(6, r - 3)
+            if shape_to_draw == "ring":
+                draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=tint, width=3)
+            elif shape_to_draw == "cross":
+                draw.line((cx - r, cy, cx + r, cy), fill=tint, width=3)
+                draw.line((cx, cy - r, cx, cy + r), fill=tint, width=3)
             else:
-                color = (110, 155, 240) if not hard else (160, 155, 185)
                 for _ in range(5):
                     dx, dy = int(rng.integers(-r, r + 1)), int(rng.integers(-r, r + 1))
-                    draw.ellipse((cx + dx - 3, cy + dy - 3, cx + dx + 3, cy + dy + 3), fill=color)
+                    draw.ellipse((cx + dx - 3, cy + dy - 3, cx + dx + 3, cy + dy + 3), fill=tint)
             img.save(cls_dir / f"{cls}_{idx:03d}.png")
     return root
 
